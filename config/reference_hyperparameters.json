@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "description": "Fixed reference parameter bundle for the thirteen comparator learners. Nine shared learners transfer the full-precision settings corresponding to canonical ICSOR Tables 5-7; the four additional learners use explicitly documented projection-source starting defaults, not claimed published optima. Runtime seeds, worker allocation, and the new study preprocessing remain governed by the current study. This bundle does not replace Extended ICSOR training-only ridge/closure selection.",
+  "models": {
+    "xgboost_regressor": {
+      "training_defaults": {
+        "objective": "reg:squarederror",
+        "n_estimators": 309,
+        "learning_rate": 0.12503078806936252,
+        "max_depth": 3,
+        "min_child_weight": 6.836105617748016,
+        "subsample": 0.9145963131920342,
+        "colsample_bytree": 0.8283826855157987,
+        "reg_alpha": 0.0011847272846708492,
+        "reg_lambda": 0.3824955996304794,
+        "tree_method": "hist",
+        "random_state": 42,
+        "n_jobs": 1,
+        "verbosity": 0,
+        "device": "cpu"
+      },
+      "parameter_source": "Selerio (2026), Table 5; full-precision source configuration.",
+      "provenance": {
+        "article": "An interpretable statistical surrogate of activated sludge systems that preserves mass conservation and component non-negativity",
+        "table": "Table 5",
+        "article_source": "../dissertation-compilation/article/compile/icsor/icsor_manuscript_source.txt",
+        "source_config": "../icsor/config/params.json",
+        "source_config_key": "xgboost_regressor.training_defaults",
+        "parameter_status": "published_selected_values",
+        "selection_claim": "Published selected values, transferred without retuning for this plant-wide benchmark.",
+        "adaptations": [
+          "One worker is the nominal reproducible execution setting; the study factory may apply its configured worker allocation. This is not a transferred selected hyperparameter.",
+          "CPU device is explicitly selected for the current benchmark implementation."
+        ],
+        "preprocessing": "Retain the current study fold-local input/target scaling policies; do not restore legacy preprocessing."
+      }
+    },
+    "lightgbm_regressor": {
+      "training_defaults": {
+        "objective": "regression",
+        "n_estimators": 302,
+        "learning_rate": 0.08085712594146381,
+        "num_leaves": 16,
+        "max_depth": 8,
+        "min_child_samples": 14,
+        "subsample": 0.8449899824869802,
+        "colsample_bytree": 0.8692727696781667,
+        "reg_alpha": 0.00316673023474545,
+        "reg_lambda": 0.0003364912981932193,
+        "random_state": 42,
+        "verbosity": -1,
+        "n_jobs": 1,
+        "subsample_freq": 1,
+        "device_type": "cpu"
+      },
+      "parameter_source": "Selerio (2026), Table 5; full-precision source configuration.",
+      "provenance": {
+        "article": "An interpretable statistical surrogate of activated sludge systems that preserves mass conservation and component non-negativity",
+        "table": "Table 5",
+        "article_source": "../dissertation-compilation/article/compile/icsor/icsor_manuscript_source.txt",
+        "source_config": "../icsor/config/params.json",
+        "source_config_key": "lightgbm_regressor.training_defaults",
+        "parameter_status": "published_selected_values",
+        "selection_claim": "Published selected values, transferred without retuning for this plant-wide benchmark.",
+        "adaptations": [
+          "One worker is the nominal reproducible execution setting; the study factory may apply its configured worker allocation. This is not a transferred selected hyperparameter.",
+          "subsample_freq=1 is the projection study fixed control, activating the reported subsample fraction; canonical source configuration omitted this field.",
+          "CPU device is an execution control."
+        ],
+        "preprocessing": "Retain the current study fold-local input/target scaling policies; do not restore legacy preprocessing."
+      }
+    },
+    "catboost_regressor": {
+      "training_defaults": {
+        "loss_function": "RMSE",
+        "iterations": 236,
+        "learning_rate": 0.17229502473365607,
+        "depth": 4,
+        "l2_leaf_reg": 0.026571756254346886,
+        "bootstrap_type": "Bayesian",
+        "bagging_temperature": 0.027692837457008075,
+        "random_strength": 0.06566220490245384,
+        "random_seed": 42,
+        "verbose": false,
+        "allow_writing_files": false,
+        "thread_count": 1,
+        "task_type": "CPU"
+      },
+      "parameter_source": "Selerio (2026), Table 5; full-precision source configuration.",
+      "provenance": {
+        "article": "An interpretable statistical surrogate of activated sludge systems that preserves mass conservation and component non-negativity",
+        "table": "Table 5",
+        "article_source": "../dissertation-compilation/article/compile/icsor/icsor_manuscript_source.txt",
+        "source_config": "../icsor/config/params.json",
+        "source_config_key": "catboost_regressor.training_defaults",
+        "parameter_status": "published_selected_values",
+        "selection_claim": "Published selected values, transferred without retuning for this plant-wide benchmark.",
+        "adaptations": [
+          "Canonical source fitted joint CatBoost with MultiRMSE. The new benchmark retains its declared componentwise regressor architecture and therefore uses one RMSE regressor per response, as in the projection study.",
+          "CPU task type and one thread are explicit execution controls."
+        ],
+        "preprocessing": "Retain the current study fold-local input/target scaling policies; do not restore legacy preprocessing."
+      }
+    },
+    "adaboost_regressor": {
+      "training_defaults": {
+        "n_estimators": 236,
+        "learning_rate": 0.9988598603218025,
+        "loss": "square",
+        "random_state": 42,
+        "base_estimator": {
+          "max_depth": 3
+        }
+      },
+      "parameter_source": "Selerio (2026), Table 5; full-precision source configuration.",
+      "provenance": {
+        "article": "An interpretable statistical surrogate of activated sludge systems that preserves mass conservation and component non-negativity",
+        "table": "Table 5",
+        "article_source": "../dissertation-compilation/article/compile/icsor/icsor_manuscript_source.txt",
+        "source_config": "../icsor/config/params.json",
+        "source_config_key": "adaboost_regressor.training_defaults",
+        "parameter_status": "published_selected_values",
+        "selection_claim": "Published selected values, transferred without retuning for this plant-wide benchmark.",
+        "adaptations": [
+          "Depth-three decision-tree base estimator is made explicit. It is the canonical software default and the projection article fixed control, not an additional tuned choice."
+        ],
+        "preprocessing": "Retain the current study fold-local input/target scaling policies; do not restore legacy preprocessing."
+      }
+    },
+    "random_forest_regressor": {
+      "training_defaults": {
+        "n_estimators": 390,
+        "max_depth": 14,
+        "min_samples_split": 3,
+        "min_samples_leaf": 1,
+        "max_features": 0.500441009314039,
+        "bootstrap": false,
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "parameter_source": "Selerio (2026), Table 5; full-precision source configuration.",
+      "provenance": {
+        "article": "An interpretable statistical surrogate of activated sludge systems that preserves mass conservation and component non-negativity",
+        "table": "Table 5",
+        "article_source": "../dissertation-compilation/article/compile/icsor/icsor_manuscript_source.txt",
+        "source_config": "../icsor/config/params.json",
+        "source_config_key": "random_forest_regressor.training_defaults",
+        "parameter_status": "published_selected_values",
+        "selection_claim": "Published selected values, transferred without retuning for this plant-wide benchmark.",
+        "adaptations": [
+          "One worker is the nominal reproducible execution setting; the study factory may apply its configured worker allocation. This is not a transferred selected hyperparameter."
+        ],
+        "preprocessing": "Retain the current study fold-local input/target scaling policies; do not restore legacy preprocessing."
+      }
+    },
+    "extra_trees_regressor": {
+      "training_defaults": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": 1.0,
+        "bootstrap": false,
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "parameter_source": "Projection study declared source configuration defaults; its article reports search domains and fixed controls, not selected values.",
+      "provenance": {
+        "article": "Enforcement of Mass Conservation and Non-Negativity on Water Quality Predictions of Activated Sludge Surrogates",
+        "table": "Table labelled tab:model_hyperparameters (domains and fixed controls)",
+        "article_source": "../dissertation-compilation/article/compile/projection/manuscript.tex",
+        "source_config": "../surrogate-projection/config/params.json",
+        "source_config_key": "evaluation.models.extra_trees_regressor.training_defaults",
+        "parameter_status": "reference_defaults",
+        "selection_claim": "Declared starting defaults. No selected Optuna winner is claimed; winner artifacts were unavailable in the supplied sources.",
+        "adaptations": [
+          "One worker is the nominal reproducible execution setting; the study factory may apply its configured worker allocation. This is not a transferred selected hyperparameter."
+        ],
+        "preprocessing": "Retain the current study fold-local input/target scaling policies; do not restore legacy preprocessing."
+      }
+    },
+    "svr_regressor": {
+      "training_defaults": {
+        "C": 0.11831746039445305,
+        "epsilon": 0.045831180609172614,
+        "kernel": "poly",
+        "gamma": "scale",
+        "degree": 4,
+        "tol": 0.000896131584542702,
+        "shrinking": true,
+        "coef0": 0.8889529157023172,
+        "max_iter": -1,
+        "cache_size": 200
+      },
+      "parameter_source": "Selerio (2026), Table 6; full-precision source configuration.",
+      "provenance": {
+        "article": "An interpretable statistical surrogate of activated sludge systems that preserves mass conservation and component non-negativity",
+        "table": "Table 6",
+        "article_source": "../dissertation-compilation/article/compile/icsor/icsor_manuscript_source.txt",
+        "source_config": "../icsor/config/params.json",
+        "source_config_key": "svr_regressor.training_defaults",
+        "parameter_status": "published_selected_values",
+        "selection_claim": "Published selected values, transferred without retuning for this plant-wide benchmark.",
+        "adaptations": [
+          "Canonical source omitted max_iter and cache_size; explicit values -1 (no iteration cap) and 200 MB reproduce the corresponding software defaults. The polynomial kernel and published tolerance are retained even though the optional new Optuna domain is restricted to linear/radial kernels."
+        ],
+        "preprocessing": "Retain the current study fold-local input/target scaling policies; do not restore legacy preprocessing."
+      }
+    },
+    "knn_regressor": {
+      "training_defaults": {
+        "n_neighbors": 15,
+        "weights": "distance",
+        "algorithm": "kd_tree",
+        "leaf_size": 40,
+        "p": 2,
+        "metric": "manhattan",
+        "n_jobs": 1
+      },
+      "parameter_source": "Selerio (2026), Table 6; full-precision source configuration.",
+      "provenance": {
+        "article": "An interpretable statistical surrogate of activated sludge systems that preserves mass conservation and component non-negativity",
+        "table": "Table 6",
+        "article_source": "../dissertation-compilation/article/compile/icsor/icsor_manuscript_source.txt",
+        "source_config": "../icsor/config/params.json",
+        "source_config_key": "knn_regressor.training_defaults",
+        "parameter_status": "published_selected_values",
+        "selection_claim": "Published selected values, transferred without retuning for this plant-wide benchmark.",
+        "adaptations": [
+          "One worker is the nominal reproducible execution setting; the study factory may apply its configured worker allocation. This is not a transferred selected hyperparameter."
+        ],
+        "preprocessing": "Retain the current study fold-local input/target scaling policies; do not restore legacy preprocessing."
+      }
+    },
+    "pls_regressor": {
+      "training_defaults": {
+        "n_components": 6,
+        "scale": false,
+        "max_iter": 887,
+        "tol": 9.908557607069363e-05,
+        "copy": true
+      },
+      "parameter_source": "Selerio (2026), Table 6; full-precision source configuration.",
+      "provenance": {
+        "article": "An interpretable statistical surrogate of activated sludge systems that preserves mass conservation and component non-negativity",
+        "table": "Table 6",
+        "article_source": "../dissertation-compilation/article/compile/icsor/icsor_manuscript_source.txt",
+        "source_config": "../icsor/config/params.json",
+        "source_config_key": "pls_regressor.training_defaults",
+        "parameter_status": "published_selected_values",
+        "selection_claim": "Published selected values, transferred without retuning for this plant-wide benchmark.",
+        "adaptations": [],
+        "preprocessing": "Retain the current study fold-local input/target scaling policies; do not restore legacy preprocessing."
+      }
+    },
+    "multitask_elastic_net_regressor": {
+      "training_defaults": {
+        "alpha": 0.01,
+        "l1_ratio": 0.5,
+        "fit_intercept": true,
+        "max_iter": 20000,
+        "tol": 1e-06,
+        "selection": "cyclic",
+        "random_state": 42
+      },
+      "parameter_source": "Projection study declared source configuration defaults; its article reports search domains and fixed controls, not selected values.",
+      "provenance": {
+        "article": "Enforcement of Mass Conservation and Non-Negativity on Water Quality Predictions of Activated Sludge Surrogates",
+        "table": "Table labelled tab:model_hyperparameters (domains and fixed controls)",
+        "article_source": "../dissertation-compilation/article/compile/projection/manuscript.tex",
+        "source_config": "../surrogate-projection/config/params.json",
+        "source_config_key": "evaluation.models.multitask_elastic_net_regressor.training_defaults",
+        "parameter_status": "reference_defaults",
+        "selection_claim": "Declared starting defaults. No selected Optuna winner is claimed; winner artifacts were unavailable in the supplied sources.",
+        "adaptations": [],
+        "preprocessing": "Retain the current study fold-local input/target scaling policies; do not restore legacy preprocessing."
+      }
+    },
+    "multitask_lasso_regressor": {
+      "training_defaults": {
+        "alpha": 0.01,
+        "fit_intercept": true,
+        "max_iter": 20000,
+        "tol": 1e-06,
+        "selection": "cyclic",
+        "random_state": 42
+      },
+      "parameter_source": "Projection study declared source configuration defaults; its article reports search domains and fixed controls, not selected values.",
+      "provenance": {
+        "article": "Enforcement of Mass Conservation and Non-Negativity on Water Quality Predictions of Activated Sludge Surrogates",
+        "table": "Table labelled tab:model_hyperparameters (domains and fixed controls)",
+        "article_source": "../dissertation-compilation/article/compile/projection/manuscript.tex",
+        "source_config": "../surrogate-projection/config/params.json",
+        "source_config_key": "evaluation.models.multitask_lasso_regressor.training_defaults",
+        "parameter_status": "reference_defaults",
+        "selection_claim": "Declared starting defaults. No selected Optuna winner is claimed; winner artifacts were unavailable in the supplied sources.",
+        "adaptations": [],
+        "preprocessing": "Retain the current study fold-local input/target scaling policies; do not restore legacy preprocessing."
+      }
+    },
+    "ann_deep_regressor": {
+      "training_defaults": {
+        "hidden_layer_sizes": [
+          128,
+          64,
+          32
+        ],
+        "activation": "logistic",
+        "solver": "adam",
+        "alpha": 0.0006331680558605849,
+        "batch_size": 64,
+        "learning_rate_init": 0.001077730383683112,
+        "max_iter": 500,
+        "tol": 1.6250289106734963e-05,
+        "shuffle": false,
+        "early_stopping": false,
+        "random_state": 42,
+        "verbose": false,
+        "n_iter_no_change": 10
+      },
+      "parameter_source": "Selerio (2026), Table 7; full-precision source configuration.",
+      "provenance": {
+        "article": "An interpretable statistical surrogate of activated sludge systems that preserves mass conservation and component non-negativity",
+        "table": "Table 7",
+        "article_source": "../dissertation-compilation/article/compile/icsor/icsor_manuscript_source.txt",
+        "source_config": "../icsor/config/params.json",
+        "source_config_key": "ann_deep_regressor.training_defaults",
+        "parameter_status": "published_selected_values",
+        "selection_claim": "Published selected values, transferred without retuning for this plant-wide benchmark.",
+        "adaptations": [
+          "Canonical source omitted n_iter_no_change; 10 explicitly reproduces its software default, rather than inheriting the projection study patience of 15. The canonical 500-iteration cap, logistic activation and shuffle=false are retained."
+        ],
+        "preprocessing": "Retain the current study fold-local input/target scaling policies; do not restore legacy preprocessing."
+      }
+    },
+    "tabnet_regressor": {
+      "training_defaults": {
+        "width": 16,
+        "n_steps": 4,
+        "gamma": 1.3,
+        "lambda_sparse": 0.001,
+        "learning_rate": 0.01,
+        "mask_type": "sparsemax",
+        "max_epochs": 35,
+        "batch_size": 1024,
+        "virtual_batch_size": 128,
+        "seed": 42,
+        "device_name": "cpu",
+        "verbose": 0,
+        "torch_threads": 1,
+        "deterministic": true,
+        "num_workers": 0
+      },
+      "parameter_source": "Projection study declared source configuration defaults; its article reports search domains and fixed controls, not selected values.",
+      "provenance": {
+        "article": "Enforcement of Mass Conservation and Non-Negativity on Water Quality Predictions of Activated Sludge Surrogates",
+        "table": "Table labelled tab:model_hyperparameters (domains and fixed controls)",
+        "article_source": "../dissertation-compilation/article/compile/projection/manuscript.tex",
+        "source_config": "../surrogate-projection/config/params.json",
+        "source_config_key": "evaluation.models.tabnet_regressor.training_defaults",
+        "parameter_status": "reference_defaults",
+        "selection_claim": "Declared starting defaults. No selected Optuna winner is claimed; winner artifacts were unavailable in the supplied sources.",
+        "adaptations": [
+          "torch_threads=1, deterministic=true and num_workers=0 are explicit current execution controls. The adapter maps width to equal n_d/n_a, learning_rate to Adam, and uses patience=0 without a scored validation set."
+        ],
+        "preprocessing": "Retain the current study fold-local input/target scaling policies; do not restore legacy preprocessing."
+      }
+    }
+  }
+}

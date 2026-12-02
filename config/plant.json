@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "workbook": "data/asm2d-tsn/asm2d_tsn_workbook.xlsx",
+  "workbook_parameter_aliases": {
+    "K_NOX_hyd": "K_NOx_hyd",
+    "K_NOX_H": "K_NOx_H",
+    "K_NOX_PAO": "K_NOx_PAO",
+    "q_Fe": "q_fe",
+    "K_MAX": "K_max"
+  },
+  "workbook_parameter_supplements": {
+    "K_NH4_NOB": 0.05,
+    "K_ALK_PRE": 0.5,
+    "gamma_OH": 3.45
+  },
+  "continuity_corrections": {
+    "i_PMeP": 0.2053388090349076
+  },
+  "continuity_correction_reason": "Workbook rounds i_PMeP to 0.205 while precipitation creates 4.87 units of X_MeP per unit of phosphorus. Use the exact reciprocal to enforce phosphorus continuity.",
+  "control_lower": [
+    6.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.25,
+    0.001
+  ],
+  "control_upper": [
+    36.0,
+    1.0,
+    1.0,
+    1.0,
+    4.0,
+    1.25,
+    0.05
+  ],
+  "influent_lower": [
+    0.0,
+    20.0,
+    5.0,
+    12.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    10.0,
+    1.6,
+    20.0,
+    60.0,
+    15.0,
+    5.0,
+    2.0,
+    1.0,
+    0.5,
+    0.5,
+    0.0,
+    0.0
+  ],
+  "influent_upper": [
+    0.5,
+    180.0,
+    80.0,
+    55.0,
+    3.0,
+    8.0,
+    2.0,
+    18.0,
+    90.0,
+    5.2,
+    120.0,
+    280.0,
+    100.0,
+    60.0,
+    20.0,
+    30.0,
+    8.0,
+    8.0,
+    12.0,
+    12.0
+  ],
+  "clarifier": {
+    "fresh_flow": 10000.0,
+    "area": 1500.0,
+    "layer_volume": 600.0,
+    "maximum_settling_velocity": 250.0,
+    "theoretical_settling_velocity": 474.0,
+    "hindered_coefficient": 0.000576,
+    "low_concentration_coefficient": 0.00286,
+    "nonsettleable_fraction": 0.00228,
+    "flux_threshold": 3000.0,
+    "layer_count": 10,
+    "feed_layer": 4
+  },
+  "aeration": {
+    "maximum_transfer_rate_d_inv": 47.0,
+    "saturation_oxygen_g_m3": 8.5
+  },
+  "engineering": {
+    "underflow_tss_max_g_m3": 15000.0,
+    "feed_tss_min_g_m3": 1.0,
+    "external_solids_loss_min_g_m3": 1.0
+  },
+  "mechanistic_generation": {
+    "minimum_relaxation_days": 400.0,
+    "solids_turnovers": 50.0,
+    "max_nfev": 5000,
+    "tolerance": 1e-09,
+    "acceptance_tolerance": 1e-08,
+    "balance_tolerance": 1e-06,
+    "integration_rtol": 1e-07,
+    "integration_atol": 1e-09,
+    "logarithmic_only": true,
+    "require_physical_audit": true,
+    "two_start_scaled_tolerance": 1e-06,
+    "stability_margin": 1e-08,
+    "stability_step_agreement": 1e-06,
+    "state_nonnegativity_tolerance": 1e-10,
+    "rate_nonnegativity_tolerance": 1e-12,
+    "maximum_step_fraction": 0.01,
+    "initial_positive_floor": 1e-08
+  },
+  "learner": {
+    "ridge_grid": [
+      1e-08,
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "fold_count": 5,
+    "fold_seed": 271828,
+    "variance_relative_tolerance": 1e-12,
+    "overflow_reference_concentration": 1.0,
+    "projection": {
+      "absolute_tolerance": 1e-11,
+      "relative_tolerance": 1e-11,
+      "maximum_iterations": 100000,
+      "polish": true,
+      "equality_acceptance_tolerance": 1e-08,
+      "inequality_acceptance_tolerance": 1e-08,
+      "nonnegativity_acceptance_tolerance": 1e-10,
+      "active_set_tolerance": 1e-07,
+      "cold_retry_sequence": [
+        {},
+        {
+          "rho": 0.01,
+          "adaptive_rho": false,
+          "maximum_iterations": 200000
+        },
+        {
+          "rho": 10.0,
+          "adaptive_rho": false,
+          "maximum_iterations": 200000
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1020 @@
+{
+  "schema_version": 1,
+  "default_profile": "full",
+  "study": {
+    "scientifically_eligible": true,
+    "seed": 42,
+    "results_root": "results",
+    "workbook": "data/asm2d-tsn/asm2d_tsn_workbook.xlsx",
+    "execution": {
+      "workers": "auto",
+      "fold_workers": "auto",
+      "model_workers": "auto",
+      "inner_workers": "auto",
+      "projection_workers": "auto",
+      "output_workers": 1,
+      "native_threads": 1,
+      "projection_chunk_size": 32
+    },
+    "generation": {
+      "candidate_count": 10000,
+      "seed": 42,
+      "workers": 8
+    },
+    "ood": {
+      "feature_indices": [
+        0,
+        4,
+        10,
+        18
+      ],
+      "one_feature_probability": 0.7,
+      "regimes": {
+        "mild": {
+          "candidate_count": 600,
+          "seed": 1042,
+          "exceedance": [
+            0.1,
+            0.25
+          ]
+        },
+        "severe": {
+          "candidate_count": 600,
+          "seed": 2042,
+          "exceedance": [
+            0.35,
+            0.6
+          ]
+        }
+      }
+    },
+    "evaluation": {
+      "outer_folds": 5,
+      "inner_folds": 4,
+      "n_trials": 100,
+      "sample_fractions": [
+        0.05,
+        0.145,
+        0.24,
+        0.335,
+        0.43,
+        0.525,
+        0.62,
+        0.715,
+        0.81,
+        0.905,
+        1.0
+      ],
+      "minimum_training_rows": 8,
+      "scale_relative_floor": 1e-12,
+      "n_jobs": 1,
+      "optimize_hyperparameters": true,
+      "reference_hyperparameters_file": "config/reference_hyperparameters.json"
+    },
+    "timing": {
+      "batch_size": 512,
+      "warmup_runs": 5,
+      "measured_runs": 30
+    },
+    "learner": {
+      "ridge_grid": [
+        1e-08,
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1,
+        10,
+        100
+      ],
+      "fold_count": 4,
+      "fold_seed": 42
+    },
+    "interpretation": {
+      "finite_difference_fraction": 1e-05
+    },
+    "enabled_models": [
+      "extended_icsor",
+      "xgboost_regressor",
+      "lightgbm_regressor",
+      "catboost_regressor",
+      "adaboost_regressor",
+      "random_forest_regressor",
+      "extra_trees_regressor",
+      "svr_regressor",
+      "knn_regressor",
+      "pls_regressor",
+      "multitask_elastic_net_regressor",
+      "multitask_lasso_regressor",
+      "ann_deep_regressor",
+      "tabnet_regressor"
+    ],
+    "models": {
+      "xgboost_regressor": {
+        "hyperparameters": {
+          "random_seed": 42,
+          "scale_features": false,
+          "scale_targets": false
+        },
+        "training_defaults": {
+          "objective": "reg:squarederror",
+          "n_estimators": 309,
+          "learning_rate": 0.12503078806936252,
+          "max_depth": 3,
+          "min_child_weight": 6.836105617748016,
+          "subsample": 0.9145963131920342,
+          "colsample_bytree": 0.8283826855157987,
+          "reg_alpha": 0.0011847272846708492,
+          "reg_lambda": 0.3824955996304794,
+          "tree_method": "hist",
+          "random_state": 42,
+          "n_jobs": 1,
+          "verbosity": 0
+        },
+        "search_space": {
+          "n_estimators": {
+            "type": "int",
+            "low": 80,
+            "high": 320,
+            "log": false
+          },
+          "learning_rate": {
+            "type": "float",
+            "low": 0.01,
+            "high": 0.2,
+            "log": true
+          },
+          "max_depth": {
+            "type": "int",
+            "low": 3,
+            "high": 8,
+            "log": false
+          },
+          "min_child_weight": {
+            "type": "float",
+            "low": 0.5,
+            "high": 8,
+            "log": true
+          },
+          "subsample": {
+            "type": "float",
+            "low": 0.6,
+            "high": 1,
+            "log": false
+          },
+          "colsample_bytree": {
+            "type": "float",
+            "low": 0.6,
+            "high": 1,
+            "log": false
+          },
+          "reg_alpha": {
+            "type": "float",
+            "low": 1e-06,
+            "high": 1,
+            "log": true
+          },
+          "reg_lambda": {
+            "type": "float",
+            "low": 0.001,
+            "high": 10,
+            "log": true
+          },
+          "tree_method": {
+            "type": "categorical",
+            "choices": [
+              "hist",
+              "approx"
+            ]
+          }
+        },
+        "artifact_options": {
+          "persist_model": true,
+          "persist_metrics": true,
+          "persist_optuna": true
+        },
+        "scale_features": false,
+        "scale_targets": false
+      },
+      "lightgbm_regressor": {
+        "hyperparameters": {
+          "random_seed": 42,
+          "scale_features": false,
+          "scale_targets": false
+        },
+        "training_defaults": {
+          "objective": "regression",
+          "n_estimators": 302,
+          "learning_rate": 0.08085712594146381,
+          "num_leaves": 16,
+          "max_depth": 8,
+          "min_child_samples": 14,
+          "subsample": 0.8449899824869802,
+          "colsample_bytree": 0.8692727696781667,
+          "reg_alpha": 0.00316673023474545,
+          "reg_lambda": 0.0003364912981932193,
+          "random_state": 42,
+          "verbosity": -1,
+          "n_jobs": 1
+        },
+        "search_space": {
+          "n_estimators": {
+            "type": "int",
+            "low": 80,
+            "high": 320,
+            "log": false
+          },
+          "learning_rate": {
+            "type": "float",
+            "low": 0.01,
+            "high": 0.2,
+            "log": true
+          },
+          "num_leaves": {
+            "type": "int",
+            "low": 15,
+            "high": 63,
+            "log": false
+          },
+          "max_depth": {
+            "type": "categorical",
+            "choices": [
+              -1,
+              4,
+              6,
+              8,
+              10
+            ]
+          },
+          "min_child_samples": {
+            "type": "int",
+            "low": 5,
+            "high": 40,
+            "log": false
+          },
+          "subsample": {
+            "type": "float",
+            "low": 0.6,
+            "high": 1,
+            "log": false
+          },
+          "colsample_bytree": {
+            "type": "float",
+            "low": 0.6,
+            "high": 1,
+            "log": false
+          },
+          "reg_alpha": {
+            "type": "float",
+            "low": 1e-06,
+            "high": 1,
+            "log": true
+          },
+          "reg_lambda": {
+            "type": "float",
+            "low": 1e-06,
+            "high": 10,
+            "log": true
+          }
+        },
+        "artifact_options": {
+          "persist_model": true,
+          "persist_metrics": true,
+          "persist_optuna": true
+        },
+        "scale_features": false,
+        "scale_targets": false
+      },
+      "catboost_regressor": {
+        "hyperparameters": {
+          "random_seed": 42,
+          "scale_features": false,
+          "scale_targets": false
+        },
+        "training_defaults": {
+          "loss_function": "RMSE",
+          "iterations": 236,
+          "learning_rate": 0.17229502473365607,
+          "depth": 4,
+          "l2_leaf_reg": 0.026571756254346886,
+          "bootstrap_type": "Bayesian",
+          "bagging_temperature": 0.027692837457008075,
+          "random_strength": 0.06566220490245384,
+          "random_seed": 42,
+          "verbose": false,
+          "allow_writing_files": false
+        },
+        "search_space": {
+          "iterations": {
+            "type": "int",
+            "low": 80,
+            "high": 320,
+            "log": false
+          },
+          "learning_rate": {
+            "type": "float",
+            "low": 0.01,
+            "high": 0.2,
+            "log": true
+          },
+          "depth": {
+            "type": "int",
+            "low": 4,
+            "high": 8,
+            "log": false
+          },
+          "l2_leaf_reg": {
+            "type": "float",
+            "low": 0.01,
+            "high": 20,
+            "log": true
+          },
+          "bagging_temperature": {
+            "type": "float",
+            "low": 0,
+            "high": 5,
+            "log": false
+          },
+          "random_strength": {
+            "type": "float",
+            "low": 0.001,
+            "high": 5,
+            "log": true
+          }
+        },
+        "artifact_options": {
+          "persist_model": true,
+          "persist_metrics": true,
+          "persist_optuna": true
+        },
+        "scale_features": false,
+        "scale_targets": false
+      },
+      "adaboost_regressor": {
+        "hyperparameters": {
+          "random_seed": 42,
+          "scale_features": false,
+          "scale_targets": true
+        },
+        "training_defaults": {
+          "n_estimators": 236,
+          "learning_rate": 0.9988598603218025,
+          "loss": "square",
+          "random_state": 42
+        },
+        "search_space": {
+          "n_estimators": {
+            "type": "int",
+            "low": 50,
+            "high": 250,
+            "log": false
+          },
+          "learning_rate": {
+            "type": "float",
+            "low": 0.01,
+            "high": 1,
+            "log": true
+          },
+          "loss": {
+            "type": "categorical",
+            "choices": [
+              "linear",
+              "square",
+              "exponential"
+            ]
+          }
+        },
+        "artifact_options": {
+          "persist_model": true,
+          "persist_metrics": true,
+          "persist_optuna": true
+        },
+        "scale_features": false,
+        "scale_targets": true
+      },
+      "random_forest_regressor": {
+        "hyperparameters": {
+          "random_seed": 42,
+          "scale_features": false,
+          "scale_targets": true
+        },
+        "training_defaults": {
+          "n_estimators": 390,
+          "max_depth": 14,
+          "min_samples_split": 3,
+          "min_samples_leaf": 1,
+          "max_features": 0.500441009314039,
+          "bootstrap": false,
+          "random_state": 42,
+          "n_jobs": 1
+        },
+        "search_space": {
+          "n_estimators": {
+            "type": "int",
+            "low": 100,
+            "high": 400,
+            "log": false
+          },
+          "max_depth": {
+            "type": "categorical",
+            "choices": [
+              null,
+              6,
+              10,
+              14,
+              18
+            ]
+          },
+          "min_samples_split": {
+            "type": "int",
+            "low": 2,
+            "high": 10,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "type": "int",
+            "low": 1,
+            "high": 4,
+            "log": false
+          },
+          "max_features": {
+            "type": "float",
+            "low": 0.5,
+            "high": 1,
+            "log": false
+          },
+          "bootstrap": {
+            "type": "categorical",
+            "choices": [
+              true,
+              false
+            ]
+          }
+        },
+        "artifact_options": {
+          "persist_model": true,
+          "persist_metrics": true,
+          "persist_optuna": true
+        },
+        "scale_features": false,
+        "scale_targets": true
+      },
+      "extra_trees_regressor": {
+        "hyperparameters": {
+          "random_seed": 42,
+          "scale_features": false,
+          "scale_targets": true
+        },
+        "training_defaults": {
+          "n_estimators": 300,
+          "max_depth": null,
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "max_features": 1.0,
+          "bootstrap": false,
+          "random_state": 42,
+          "n_jobs": 1
+        },
+        "search_space": {
+          "n_estimators": {
+            "type": "int",
+            "low": 100,
+            "high": 400,
+            "log": false
+          },
+          "max_depth": {
+            "type": "categorical",
+            "choices": [
+              null,
+              6,
+              10,
+              14,
+              18
+            ]
+          },
+          "min_samples_split": {
+            "type": "int",
+            "low": 2,
+            "high": 10,
+            "log": false
+          },
+          "min_samples_leaf": {
+            "type": "int",
+            "low": 1,
+            "high": 4,
+            "log": false
+          },
+          "max_features": {
+            "type": "float",
+            "low": 0.5,
+            "high": 1,
+            "log": false
+          },
+          "bootstrap": {
+            "type": "categorical",
+            "choices": [
+              true,
+              false
+            ]
+          }
+        },
+        "artifact_options": {
+          "persist_model": true,
+          "persist_metrics": true,
+          "persist_optuna": true
+        },
+        "scale_features": false,
+        "scale_targets": true
+      },
+      "svr_regressor": {
+        "hyperparameters": {
+          "random_seed": 42,
+          "scale_features": true,
+          "scale_targets": true
+        },
+        "training_defaults": {
+          "C": 1.0,
+          "epsilon": 0.1,
+          "kernel": "rbf",
+          "gamma": "scale",
+          "tol": 0.001,
+          "shrinking": true,
+          "max_iter": 20000,
+          "cache_size": 256
+        },
+        "search_space": {
+          "C": {
+            "type": "float",
+            "low": 0.1,
+            "high": 10,
+            "log": true
+          },
+          "epsilon": {
+            "type": "float",
+            "low": 0.01,
+            "high": 0.5,
+            "log": true
+          },
+          "kernel": {
+            "type": "categorical",
+            "choices": [
+              "rbf",
+              "linear"
+            ]
+          },
+          "gamma": {
+            "type": "categorical",
+            "choices": [
+              "scale",
+              "auto"
+            ]
+          },
+          "tol": {
+            "type": "float",
+            "low": 0.001,
+            "high": 0.01,
+            "log": true
+          }
+        },
+        "artifact_options": {
+          "persist_model": true,
+          "persist_metrics": true,
+          "persist_optuna": true
+        },
+        "scale_features": true,
+        "scale_targets": true
+      },
+      "knn_regressor": {
+        "hyperparameters": {
+          "random_seed": 42,
+          "scale_features": true,
+          "scale_targets": true
+        },
+        "training_defaults": {
+          "n_neighbors": 15,
+          "weights": "distance",
+          "algorithm": "kd_tree",
+          "leaf_size": 40,
+          "p": 2,
+          "metric": "manhattan",
+          "n_jobs": 1
+        },
+        "search_space": {
+          "n_neighbors": {
+            "type": "int",
+            "low": 1,
+            "high": 15,
+            "log": false
+          },
+          "weights": {
+            "type": "categorical",
+            "choices": [
+              "uniform",
+              "distance"
+            ]
+          },
+          "algorithm": {
+            "type": "categorical",
+            "choices": [
+              "auto",
+              "ball_tree",
+              "kd_tree",
+              "brute"
+            ]
+          },
+          "leaf_size": {
+            "type": "int",
+            "low": 15,
+            "high": 60,
+            "log": false
+          },
+          "p": {
+            "type": "categorical",
+            "choices": [
+              1,
+              2,
+              3
+            ]
+          },
+          "metric": {
+            "type": "categorical",
+            "choices": [
+              "minkowski",
+              "euclidean",
+              "manhattan"
+            ]
+          }
+        },
+        "artifact_options": {
+          "persist_model": true,
+          "persist_metrics": true,
+          "persist_optuna": true
+        },
+        "scale_features": true,
+        "scale_targets": true
+      },
+      "pls_regressor": {
+        "hyperparameters": {
+          "random_seed": 42,
+          "scale_features": true,
+          "scale_targets": true
+        },
+        "training_defaults": {
+          "n_components": 6,
+          "scale": false,
+          "max_iter": 887,
+          "tol": 9.908557607069363e-05,
+          "copy": true
+        },
+        "search_space": {
+          "n_components": {
+            "type": "int",
+            "low": 1,
+            "high": 6,
+            "log": false
+          },
+          "max_iter": {
+            "type": "int",
+            "low": 200,
+            "high": 1000,
+            "log": false
+          },
+          "tol": {
+            "type": "float",
+            "low": 1e-08,
+            "high": 0.0001,
+            "log": true
+          }
+        },
+        "artifact_options": {
+          "persist_model": true,
+          "persist_metrics": true,
+          "persist_optuna": true
+        },
+        "scale_features": true,
+        "scale_targets": true
+      },
+      "multitask_elastic_net_regressor": {
+        "hyperparameters": {
+          "random_seed": 42,
+          "scale_features": true,
+          "scale_targets": true
+        },
+        "training_defaults": {
+          "alpha": 0.01,
+          "l1_ratio": 0.5,
+          "fit_intercept": true,
+          "max_iter": 20000,
+          "tol": 1e-06,
+          "selection": "cyclic",
+          "random_state": 42
+        },
+        "search_space": {
+          "alpha": {
+            "type": "float",
+            "low": 1e-06,
+            "high": 10,
+            "log": true
+          },
+          "l1_ratio": {
+            "type": "float",
+            "low": 0.05,
+            "high": 0.95,
+            "log": false
+          }
+        },
+        "artifact_options": {
+          "persist_model": true,
+          "persist_metrics": true,
+          "persist_optuna": true
+        },
+        "scale_features": true,
+        "scale_targets": true
+      },
+      "multitask_lasso_regressor": {
+        "hyperparameters": {
+          "random_seed": 42,
+          "scale_features": true,
+          "scale_targets": true
+        },
+        "training_defaults": {
+          "alpha": 0.01,
+          "fit_intercept": true,
+          "max_iter": 20000,
+          "tol": 1e-06,
+          "selection": "cyclic",
+          "random_state": 42
+        },
+        "search_space": {
+          "alpha": {
+            "type": "float",
+            "low": 1e-06,
+            "high": 10,
+            "log": true
+          }
+        },
+        "artifact_options": {
+          "persist_model": true,
+          "persist_metrics": true,
+          "persist_optuna": true
+        },
+        "scale_features": true,
+        "scale_targets": true
+      },
+      "ann_deep_regressor": {
+        "hyperparameters": {
+          "random_seed": 42,
+          "scale_features": true,
+          "scale_targets": true
+        },
+        "training_defaults": {
+          "hidden_layer_sizes": [
+            128,
+            64,
+            32
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "alpha": 0.0001,
+          "batch_size": 128,
+          "learning_rate_init": 0.001,
+          "max_iter": 250,
+          "tol": 0.0001,
+          "shuffle": true,
+          "early_stopping": false,
+          "n_iter_no_change": 15,
+          "random_state": 42,
+          "verbose": false
+        },
+        "search_space": {
+          "activation": {
+            "type": "categorical",
+            "choices": [
+              "relu",
+              "tanh",
+              "logistic"
+            ]
+          },
+          "alpha": {
+            "type": "float",
+            "low": 1e-06,
+            "high": 0.01,
+            "log": true
+          },
+          "batch_size": {
+            "type": "categorical",
+            "choices": [
+              64,
+              128,
+              256
+            ]
+          },
+          "learning_rate_init": {
+            "type": "float",
+            "low": 0.0005,
+            "high": 0.01,
+            "log": true
+          },
+          "tol": {
+            "type": "float",
+            "low": 0.0001,
+            "high": 0.001,
+            "log": true
+          }
+        },
+        "artifact_options": {
+          "persist_model": true,
+          "persist_metrics": true,
+          "persist_optuna": true
+        },
+        "scale_features": true,
+        "scale_targets": true
+      },
+      "tabnet_regressor": {
+        "hyperparameters": {
+          "random_seed": 42,
+          "scale_features": true,
+          "scale_targets": true
+        },
+        "training_defaults": {
+          "width": 16,
+          "n_steps": 4,
+          "gamma": 1.3,
+          "lambda_sparse": 0.001,
+          "learning_rate": 0.01,
+          "mask_type": "sparsemax",
+          "max_epochs": 35,
+          "batch_size": 1024,
+          "virtual_batch_size": 128,
+          "seed": 42,
+          "device_name": "cpu",
+          "verbose": 0,
+          "torch_threads": 1,
+          "deterministic": true
+        },
+        "search_space": {
+          "width": {
+            "type": "categorical",
+            "choices": [
+              8,
+              16,
+              24
+            ]
+          },
+          "n_steps": {
+            "type": "int",
+            "low": 3,
+            "high": 4,
+            "log": false
+          },
+          "gamma": {
+            "type": "float",
+            "low": 1,
+            "high": 2,
+            "log": false
+          },
+          "lambda_sparse": {
+            "type": "float",
+            "low": 1e-06,
+            "high": 0.01,
+            "log": true
+          },
+          "learning_rate": {
+            "type": "float",
+            "low": 0.003,
+            "high": 0.03,
+            "log": true
+          },
+          "mask_type": {
+            "type": "categorical",
+            "choices": [
+              "sparsemax",
+              "entmax"
+            ]
+          },
+          "max_epochs": {
+            "type": "int",
+            "low": 20,
+            "high": 50,
+            "log": false
+          },
+          "batch_size": {
+            "type": "categorical",
+            "choices": [
+              512,
+              1024
+            ]
+          }
+        },
+        "artifact_options": {
+          "persist_model": true,
+          "persist_metrics": true,
+          "persist_optuna": true
+        },
+        "scale_features": true,
+        "scale_targets": true
+      }
+    },
+    "model_overrides": {},
+    "reuse_run": null
+  },
+  "profiles": {
+    "full": {},
+    "smoke": {
+      "execution": {
+        "workers": 2
+      },
+      "scientifically_eligible": false,
+      "generation": {
+        "candidate_count": 24,
+        "workers": 2
+      },
+      "ood": {
+        "regimes": {
+          "mild": {
+            "candidate_count": 3
+          },
+          "severe": {
+            "candidate_count": 3
+          }
+        }
+      },
+      "evaluation": {
+        "outer_folds": 2,
+        "inner_folds": 2,
+        "n_trials": 1,
+        "sample_fractions": [
+          0.75,
+          1.0
+        ],
+        "minimum_training_rows": 6
+      },
+      "timing": {
+        "batch_size": 4,
+        "warmup_runs": 0,
+        "measured_runs": 1
+      },
+      "learner": {
+        "ridge_grid": [
+          0.01,
+          1.0
+        ],
+        "fold_count": 2
+      },
+      "model_overrides": {
+        "xgboost_regressor": {
+          "n_estimators": 3
+        },
+        "lightgbm_regressor": {
+          "n_estimators": 3
+        },
+        "catboost_regressor": {
+          "iterations": 3
+        },
+        "adaboost_regressor": {
+          "n_estimators": 3
+        },
+        "random_forest_regressor": {
+          "n_estimators": 3
+        },
+        "extra_trees_regressor": {
+          "n_estimators": 3
+        },
+        "svr_regressor": {
+          "max_iter": 100
+        },
+        "knn_regressor": {
+          "n_neighbors": 2
+        },
+        "pls_regressor": {
+          "n_components": 2,
+          "max_iter": 100
+        },
+        "multitask_elastic_net_regressor": {
+          "max_iter": 100
+        },
+        "multitask_lasso_regressor": {
+          "max_iter": 100
+        },
+        "ann_deep_regressor": {
+          "hidden_layer_sizes": [
+            8
+          ],
+          "batch_size": 8,
+          "max_iter": 100
+        },
+        "tabnet_regressor": {
+          "n_steps": 2,
+          "max_epochs": 2,
+          "batch_size": 8,
+          "virtual_batch_size": 4,
+          "width": 4,
+          "torch_threads": 1
+        }
+      }
+    }
+  }
+}

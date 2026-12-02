@@ -1,0 +1,7 @@
+# Keep the exact archived inputs and source bytes used for SHA-256 checks.
+* -text
+*.npz binary
+*.gz binary
+*.xlsx binary
+*.pdf binary
+*.png binary
