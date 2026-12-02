@@ -2,6 +2,8 @@
 
 This codebase accompanies the manuscript **Model-Agnostic Physical Projection of Machine Learning Surrogates for Activated Sludge Plants** by Egberto F. Selerio Jr., prepared for the ASCE *Journal of Environmental Engineering*. The study applies one physical projection to predictions from thirteen machine learning architectures.
 
+The [supplemental material PDF](supplementary_material.pdf) contains the detailed methods and additional results for the manuscript.
+
 ## Run the study from scratch
 
 Install Git, Python 3.12, and [uv](https://docs.astral.sh/uv/getting-started/installation/). Run the following commands from a terminal.
